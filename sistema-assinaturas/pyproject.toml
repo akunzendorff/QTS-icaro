@@ -28,6 +28,18 @@ dev = [
 package = false
 
 [tool.pytest.ini_options]
+addopts = "--cov=app --cov-report=term-missing --cov-report=html"
 markers = [
     "unit: testes unitários",
+    "integration: testes de integração"
+]
+
+filterwarnings = [
+    "ignore::starlette.exceptions.StarletteDeprecationWarning",
+    "ignore::DeprecationWarning"
+]
+
+[tool.coverage.run]
+omit = [
+    "*/__init__.py"
 ]

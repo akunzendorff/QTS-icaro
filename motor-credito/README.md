@@ -1,0 +1,1 @@
+rodar o teste caixa preta: uv run pytest -m blackbox -v
