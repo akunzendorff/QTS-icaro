@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Avistamento registrado — Guará Vivo{% endblock %}
+{% block content %}
+  <h1>Avistamento registrado com sucesso</h1>
+  <section class="alert alert-success" role="status" aria-live="polite">
+    <p>
+      O registro foi salvo.
+      {% if sighting_id %}Identificador: <strong>#{{ sighting_id }}</strong>.{% endif %}
+    </p>
+  </section>
+  <p>
+    <a class="button" href="{{ url_for('new_sighting_form') }}">Registrar outro avistamento</a>
+    <a href="{{ url_for('index') }}">Voltar ao início</a>
+  </p>
+{% endblock %}

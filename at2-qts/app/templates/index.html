@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Início — Guará Vivo{% endblock %}
+{% block content %}
+  <h1>Registro de avistamentos de guarás-vermelhos</h1>
+  <p>
+    Módulo simplificado para pesquisadores registrarem manualmente avistamentos de
+    <em>Eudocimus ruber</em> na região do Vale do Ribeira e Lagamar.
+  </p>
+  <p>
+    <a class="button" href="{{ url_for('new_sighting_form') }}">Registrar novo avistamento</a>
+  </p>
+{% endblock %}

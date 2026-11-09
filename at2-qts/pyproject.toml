@@ -1,0 +1,71 @@
+[project]
+name = "guara-vivo-at2"
+version = "0.1.0"
+description = "Módulo web simplificado de registro de avistamentos de guarás-vermelhos (Guará Vivo / Kunz BioTech) - AT2 Qualidade e Teste de Software."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.115.0",
+  "uvicorn[standard]>=0.30.0",
+  "jinja2>=3.1.4",
+  "pydantic>=2.8.0",
+  "python-multipart>=0.0.9",
+]
+
+[dependency-groups]
+dev = [
+  # Testes (base + integração)
+  "pytest>=8.3.0",
+  "pytest-mock>=3.14.0",
+  "faker>=28.0.0",
+  "httpx>=0.27.0",
+
+  # E2E + acessibilidade
+  "pytest-playwright>=0.5.0",
+  "playwright>=1.47.0",
+  "axe-playwright-python>=0.1.4",
+
+  # Carga
+  "locust>=2.31.0",
+
+  # Qualidade
+  "ruff>=0.6.0",
+  "mypy>=1.11.0",
+]
+
+[tool.uv]
+default-groups = ["dev"]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"
+markers = [
+  "integration: testes de integração (API/fluxos com dependências isoladas)",
+  "e2e: testes end-to-end com Playwright",
+  "accessibility: auditorias de acessibilidade (Axe-core, teclado)",
+]
+filterwarnings = [
+  "error::DeprecationWarning",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = false
+warn_unused_configs = true
+ignore_missing_imports = true
+
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]

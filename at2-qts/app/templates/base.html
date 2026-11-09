@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}Guará Vivo — Registro de Avistamentos{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='css/styles.css') }}" />
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
+    <header>
+      <div class="container">
+        <p class="site-brand"><strong>Guará Vivo</strong> — Kunz BioTech</p>
+        <nav aria-label="Navegação principal">
+          <ul class="nav-list">
+            <li><a href="{{ url_for('index') }}">Início</a></li>
+            <li><a href="{{ url_for('new_sighting_form') }}">Registrar avistamento</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="conteudo-principal" class="container" tabindex="-1">
+      {% block content %}{% endblock %}
+    </main>
+    <footer>
+      <div class="container">
+        <p>Monitoramento de <em>Eudocimus ruber</em> — Vale do Ribeira e Lagamar.</p>
+      </div>
+    </footer>
+  </body>
+</html>

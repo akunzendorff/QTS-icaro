@@ -1,0 +1,30 @@
+# Regras de contexto — Guará Vivo AT2 (Qualidade e Teste de Software)
+
+## Identidade do projeto
+- Domínio: **Guará Vivo** (Kunz BioTech) — registro manual de avistamentos de *Eudocimus ruber* no Vale do Ribeira e Lagamar.
+- Escopo: módulo web simplificado (FastAPI + Jinja2), sem visão computacional/IoT/auth/BD persistente.
+
+## Stack obrigatória
+- Python **3.12+**, gerenciado com **uv** (`pyproject.toml`).
+- Backend: **FastAPI**, validação **Pydantic**.
+- Frontend: **Jinja2** (HTML simples) com **acessibilidade** (semântico, labels, landmarks, foco visível, teclado).
+- Integração: **pytest**, **pytest-mock** (`mocker.patch`), **Faker("pt_BR")**, `TestClient`/HTTPX conforme padrão.
+- E2E: **pytest-playwright**, **axe-playwright-python** (Axe-core), padrão **Page Object Model (POM)**, seletores semânticos (`get_by_role`, etc.).
+- Carga: **locust** (`locustfile.py`).
+
+## Convenções de implementação
+- Separar responsabilidades: rotas (`app/main.py`), modelos Pydantic (`app/models.py`), repositório/serviço (`app/repository.py`), dependências (`app/dependencies.py`).
+- Persistência em memória é aceitável; projetar para facilitar **mock/override** em testes.
+- Não adicionar comentários desnecessários; manter código claro e tipado quando útil.
+- Nunca expor segredos; não assumir bibliotecas fora do `pyproject.toml`.
+
+## Convenções de testes
+- Usar markers: `@pytest.mark.integration`, `@pytest.mark.e2e`, `@pytest.mark.accessibility`.
+- Integração: padrão **AAA** (Arrange-Act-Assert), fixtures com **setup/teardown via `yield`**, isolar dependências externas com **mocks**.
+- Dados sintéticos: factories com **`Faker("pt_BR")`**.
+- E2E: POM em `tests/e2e/pages/`, seletores semânticos; acessibilidade com Axe-core e navegação por teclado (`Tab`, `to_be_focused()`).
+- Execução: `uv run pytest -m <marker>`; carga: `uv run locust -f locustfile.py`.
+
+## Ao alterar código
+- Preservar acessibilidade do HTML e contratos das rotas definidos no `PRD.md`.
+- Se lint/typecheck forem solicitados, usar `uv run ruff ...` / `uv run mypy ...` conforme configurado.

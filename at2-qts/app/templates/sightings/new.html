@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block title %}Novo avistamento — Guará Vivo{% endblock %}
+{% block content %}
+  <h1>Registrar avistamento</h1>
+  <p>Preencha os dados do avistamento. Campos marcados com * são obrigatórios.</p>
+
+  {% if error_summary %}
+    <section class="alert alert-error" role="alert" aria-labelledby="erro-titulo" tabindex="-1">
+      <h2 id="erro-titulo">Há erros no formulário</h2>
+      <ul>
+        {% for msg in error_summary %}
+          <li>{{ msg }}</li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+
+  <form action="{{ url_for('create_sighting_form') }}" method="post" novalidate>
+    <div class="field{% if errors.get('data') %} field-error{% endif %}">
+      <label for="data">Data do avistamento *</label>
+      <input
+        id="data"
+        name="data"
+        type="date"
+        required
+        autocomplete="off"
+        value="{{ form.get('data', '') }}"
+        aria-describedby="{% if errors.get('data') %}data-erro {% endif %}data-ajuda"
+        {% if errors.get('data') %}aria-invalid="true"{% endif %}
+      />
+      <p id="data-ajuda" class="help">Formato: AAAA-MM-DD. Não use data futura.</p>
+      {% if errors.get('data') %}
+        <p id="data-erro" class="error-message">{{ errors.get('data') }}</p>
+      {% endif %}
+    </div>
+
+    <div class="field{% if errors.get('local') %} field-error{% endif %}">
+      <label for="local">Local *</label>
+      <input
+        id="local"
+        name="local"
+        type="text"
+        required
+        maxlength="200"
+        autocomplete="off"
+        value="{{ form.get('local', '') }}"
+        aria-describedby="{% if errors.get('local') %}local-erro {% endif %}local-ajuda"
+        {% if errors.get('local') %}aria-invalid="true"{% endif %}
+      />
+      <p id="local-ajuda" class="help">Ex.: Estuário de Cananéia, SP (3 a 200 caracteres).</p>
+      {% if errors.get('local') %}
+        <p id="local-erro" class="error-message">{{ errors.get('local') }}</p>
+      {% endif %}
+    </div>
+
+    <div class="field{% if errors.get('quantidade_aves') %} field-error{% endif %}">
+      <label for="quantidade_aves">Quantidade de aves *</label>
+      <input
+        id="quantidade_aves"
+        name="quantidade_aves"
+        type="number"
+        inputmode="numeric"
+        min="1"
+        max="10000"
+        required
+        value="{{ form.get('quantidade_aves', '') }}"
+        aria-describedby="{% if errors.get('quantidade_aves') %}quantidade-erro {% endif %}quantidade-ajuda"
+        {% if errors.get('quantidade_aves') %}aria-invalid="true"{% endif %}
+      />
+      <p id="quantidade-ajuda" class="help">Informe um número inteiro entre 1 e 10000.</p>
+      {% if errors.get('quantidade_aves') %}
+        <p id="quantidade-erro" class="error-message">{{ errors.get('quantidade_aves') }}</p>
+      {% endif %}
+    </div>
+
+    <div class="field{% if errors.get('observacoes') %} field-error{% endif %}">
+      <label for="observacoes">Observações</label>
+      <textarea
+        id="observacoes"
+        name="observacoes"
+        rows="4"
+        maxlength="1000"
+        aria-describedby="{% if errors.get('observacoes') %}observacoes-erro {% endif %}observacoes-ajuda"
+        {% if errors.get('observacoes') %}aria-invalid="true"{% endif %}
+      >{{ form.get('observacoes', '') }}</textarea>
+      <p id="observacoes-ajuda" class="help">Opcional, até 1000 caracteres.</p>
+      {% if errors.get('observacoes') %}
+        <p id="observacoes-erro" class="error-message">{{ errors.get('observacoes') }}</p>
+      {% endif %}
+    </div>
+
+    <div class="actions">
+      <button type="submit">Salvar avistamento</button>
+      <a href="{{ url_for('index') }}">Cancelar</a>
+    </div>
+  </form>
+{% endblock %}
